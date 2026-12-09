@@ -19,7 +19,7 @@ const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 2
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={qc}>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <App />
       </BrowserRouter>
     </QueryClientProvider>
