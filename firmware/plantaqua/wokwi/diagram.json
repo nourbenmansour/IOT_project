@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "PlantAqua",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -120, "left": 190, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": -130, "left": 330, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 260, "left": 160, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -250, "left": -40, "attrs": {} }
+  ],
+  "connections": [
+    ["uno:5V", "dht1:VCC", "red", []],
+    ["uno:GND.1", "dht1:GND", "black", []],
+    ["uno:7", "dht1:SDA", "green", []],
+
+    ["uno:5V", "servo1:V+", "red", []],
+    ["uno:GND.1", "servo1:GND", "black", []],
+    ["uno:9", "servo1:PWM", "orange", []],
+
+    ["uno:5V", "pot1:VCC", "red", []],
+    ["uno:GND.2", "pot1:GND", "black", []],
+    ["uno:A0", "pot1:SIG", "blue", []],
+
+    ["lcd1:VSS", "uno:GND.1", "black", []],
+    ["lcd1:VDD", "uno:5V", "red", []],
+    ["lcd1:V0", "uno:GND.1", "black", []],
+    ["lcd1:RW", "uno:GND.1", "black", []],
+    ["lcd1:K", "uno:GND.1", "black", []],
+    ["lcd1:A", "uno:5V", "red", []],
+    ["lcd1:RS", "uno:12", "purple", []],
+    ["lcd1:E", "uno:11", "purple", []],
+    ["lcd1:D4", "uno:5", "purple", []],
+    ["lcd1:D5", "uno:4", "purple", []],
+    ["lcd1:D6", "uno:3", "purple", []],
+    ["lcd1:D7", "uno:2", "purple", []]
+  ],
+  "dependencies": {}
+}
